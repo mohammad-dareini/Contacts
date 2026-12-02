@@ -94,15 +94,33 @@ private void btnSubmit_Click(object sender, EventArgs e)
         {
             if (isValidInput())
             {
-                bool isSuccess = reopo.Insert(txtName.Text, txtFamily.Text, txtPhone.Text, txtEmail.Text);
-               if (isSuccess == false)
+                if (IDPerson != 0)
                 {
-                    MessageBox.Show("عملیات با شکست مواجه شد", "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    DataTable dt = new DataTable();
+                    dt = reopo.SelectRow(IDPerson);
+                    bool isSuccess = reopo.Update(IDPerson, txtName.Text ,txtFamily.Text , txtPhone.Text , txtEmail.Text);
+                    if (isSuccess == true)
+                    {
+                        MessageBox.Show("عملیات با موفقیت تمام شد", "تایید", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        DialogResult = DialogResult.OK;
+                    }
+                    else
+                    {
+                        MessageBox.Show("عملیات با شکست مواجه شد", "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("عملیات با موفقیت تمام شد", "تایید", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    DialogResult = DialogResult.OK;
+                    bool isSuccess = reopo.Insert(txtName.Text, txtFamily.Text, txtPhone.Text, txtEmail.Text);
+                    if (isSuccess == false)
+                    {
+                        MessageBox.Show("عملیات با شکست مواجه شد", "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    else
+                    {
+                        MessageBox.Show("عملیات با موفقیت تمام شد", "تایید", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        DialogResult = DialogResult.OK;
+                    }
                 }
             }
         }

@@ -87,7 +87,29 @@ namespace Contacts.Service
 
         public bool Update(int ID, string Name, string Family, string Phone, string Email)
         {
-            throw new NotImplementedException();
+            
+            SqlConnection connection = new SqlConnection(DBO_Connention);
+            try
+            {
+                string Query = "Update Person set Name = @Name , Family = @Family , Phone = @Phone , Email = @Email where Id = @Id ";
+                SqlCommand command = new SqlCommand(Query, connection);
+                command.Parameters.AddWithValue("@name", Name);
+                command.Parameters.AddWithValue("@Family", Family);
+                command.Parameters.AddWithValue("@Phone", Phone);
+                command.Parameters.AddWithValue("@Email", Email);
+                command.Parameters.AddWithValue("@Id", ID);
+                connection.Open();
+                command.ExecuteNonQuery();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
         }
     }
 }
