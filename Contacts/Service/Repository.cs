@@ -11,16 +11,55 @@ namespace Contacts.Service
 {
     internal class Srepository : IRepository
     {
-        private string DBO_Connention = "Data Source=DESKTOP-JL584C8\\TEST1;Initial Catalog=Contacts;Integrated Security=True;";
+        private string DBO_Connention = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Contacts;Integrated Security=True;";
 
         public bool Delete(int ID)
         {
-            throw new NotImplementedException();
+            SqlConnection Connection = new SqlConnection(DBO_Connention);
+            try
+            {
+                string Query = "Delete From Person Where Id = @ID ";
+                SqlCommand Command = new SqlCommand(Query, Connection);
+                Command.Parameters.AddWithValue("@ID" , ID);
+                Connection.Open();
+                Command.ExecuteNonQuery();
+                return true;
+
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                Connection.Close();
+            }
         }
 
         public bool Insert(string Name, string Family, string Phone, string Email)
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(DBO_Connention);
+            try
+            {
+                string stringQuery = "Insert Into dbo.Person (Name , Family , Phone , Email) Values (@Name , @Family , @Phone , @Email)";
+                SqlCommand Command = new SqlCommand(stringQuery, connection);
+                Command.Parameters.AddWithValue("@Name" , Name);
+                Command.Parameters.AddWithValue("@Family", Family);
+                Command.Parameters.AddWithValue("@Phone", Phone);
+                Command.Parameters.AddWithValue("@Email" , Email);
+
+                connection.Open();
+                Command.ExecuteNonQuery();
+                return true;
+            }
+            catch 
+            { 
+                return false;
+            }
+            finally
+            {
+                connection.Close();
+            }
         }
 
         public DataTable SelectAll()
@@ -37,7 +76,13 @@ namespace Contacts.Service
 
         public DataTable SelectRow(int ID)
         {
-            throw new NotImplementedException();
+            string query = "select * from Person where ID =" +ID ;
+            DataTable data = new DataTable();
+            SqlConnection connection = new SqlConnection(DBO_Connention);
+            SqlDataAdapter adapter = new SqlDataAdapter(query , connection);
+            adapter.Fill(data);
+
+            return data;
         }
 
         public bool Update(int ID, string Name, string Family, string Phone, string Email)
