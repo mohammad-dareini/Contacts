@@ -82,5 +82,11 @@ namespace Contacts
                 }
             }
         }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+           dgv1.DataSource = Query.Search(txtSearch.Text);
+        }
+
     }
 }

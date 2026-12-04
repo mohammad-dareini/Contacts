@@ -13,6 +13,16 @@ namespace Contacts.Service
     {
         private string DBO_Connention = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Contacts;Integrated Security=True;";
 
+        public DataTable Search(string Name)
+        {
+            string Query = "Select * From Person Where Name like @Parameter Or Family like @Parameter";
+            DataTable DataT = new DataTable();
+            SqlConnection Connection = new SqlConnection(DBO_Connention);
+            SqlDataAdapter Adapter = new SqlDataAdapter(Query,Connection);
+            Adapter.SelectCommand.Parameters.AddWithValue("@Parameter", "%" + Name + "%");
+            Adapter.Fill(DataT);
+            return DataT;
+        }
         public bool Delete(int ID)
         {
             SqlConnection Connection = new SqlConnection(DBO_Connention);
@@ -111,5 +121,7 @@ namespace Contacts.Service
                 connection.Close();
             }
         }
+
+
     }
 }

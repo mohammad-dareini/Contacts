@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
+﻿using System.Data;
 
 namespace Contacts.Repository
 {
@@ -13,8 +7,9 @@ namespace Contacts.Repository
 
         DataTable SelectAll();
         DataTable SelectRow(int ID);
+        DataTable Search(string Parametrs);
 
-        bool Insert(string Name , string Family , string Phone , string Email);
+        bool Insert(string Name, string Family, string Phone, string Email);
         bool Update(int ID, string Name, string Family, string Phone, string Email);
         bool Delete(int ID);
 

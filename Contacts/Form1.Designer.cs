@@ -33,6 +33,8 @@
             this.tb1 = new System.Windows.Forms.ToolStripButton();
             this.bt2 = new System.Windows.Forms.ToolStripButton();
             this.gbx1 = new System.Windows.Forms.GroupBox();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.gbx2 = new System.Windows.Forms.GroupBox();
             this.btnHazf = new System.Windows.Forms.Button();
             this.btnVirayesh = new System.Windows.Forms.Button();
@@ -43,6 +45,7 @@
             this.Email = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.toolStrip1.SuspendLayout();
+            this.gbx1.SuspendLayout();
             this.gbx2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv1)).BeginInit();
             this.SuspendLayout();
@@ -81,12 +84,31 @@
             // 
             // gbx1
             // 
+            this.gbx1.Controls.Add(this.txtSearch);
+            this.gbx1.Controls.Add(this.label1);
             this.gbx1.Location = new System.Drawing.Point(0, 30);
             this.gbx1.Name = "gbx1";
             this.gbx1.Size = new System.Drawing.Size(705, 82);
             this.gbx1.TabIndex = 1;
             this.gbx1.TabStop = false;
             this.gbx1.Text = "جستجو";
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Location = new System.Drawing.Point(330, 33);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(284, 29);
+            this.txtSearch.TabIndex = 1;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(620, 36);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(58, 22);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "جستجو:";
             // 
             // gbx2
             // 
@@ -198,6 +220,8 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
+            this.gbx1.ResumeLayout(false);
+            this.gbx1.PerformLayout();
             this.gbx2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgv1)).EndInit();
             this.ResumeLayout(false);
@@ -220,6 +244,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Phone;
         private System.Windows.Forms.DataGridViewTextBoxColumn Email;
         private System.Windows.Forms.DataGridViewTextBoxColumn Id;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.Label label1;
     }
 }
 
